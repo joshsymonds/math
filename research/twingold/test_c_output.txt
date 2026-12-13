@@ -1,0 +1,10 @@
+q=3: {'inst': 4000, 'D0': 25, 'D0_bad': 0, 'evals': 23607, 'bad': 0, 'rep': 903, 'PdivA': 532}
+      mutant mismatch counts: {'no_m_degD': 3848, 'no_binom': 8877, 'no_(-1)^m': 8350, 'no_bP_at_P|A': 1063, 'no_bP_all': 5636, 'Res(A,f)': 3991, 'lambda^1': 4592, 'no_lambda': 4053}
+q=5: {'inst': 2500, 'D0': 0, 'D0_bad': 0, 'evals': 18940, 'bad': 0, 'rep': 388, 'PdivA': 237}
+      mutant mismatch counts: {'no_m_degD': 0, 'no_binom': 0, 'no_(-1)^m': 6950, 'no_bP_at_P|A': 779, 'no_bP_all': 5263, 'Res(A,f)': 0, 'lambda^1': 2118, 'no_lambda': 2401}
+q=7: {'inst': 1500, 'D0': 0, 'D0_bad': 0, 'evals': 10500, 'bad': 0, 'rep': 168, 'PdivA': 80}
+      mutant mismatch counts: {'no_m_degD': 1858, 'no_binom': 4690, 'no_(-1)^m': 4339, 'no_bP_at_P|A': 216, 'no_bP_all': 3203, 'Res(A,f)': 1858, 'lambda^1': 2437, 'no_lambda': 1892}
+q=9: {'inst': 1500, 'D0': 1, 'D0_bad': 0, 'evals': 50007, 'bad': 0, 'rep': 124, 'PdivA': 75}
+      mutant mismatch counts: {'no_m_degD': 0, 'no_binom': 0, 'no_(-1)^m': 20271, 'no_bP_at_P|A': 884, 'no_bP_all': 15190, 'Res(A,f)': 0, 'lambda^1': 4271, 'no_lambda': 2331}
+q=11: {'inst': 600, 'D0': 0, 'D0_bad': 0, 'evals': 6600, 'bad': 0, 'rep': 46, 'PdivA': 19}
+      mutant mismatch counts: {'no_m_degD': 1252, 'no_binom': 3198, 'no_(-1)^m': 2974, 'no_bP_at_P|A': 72, 'no_bP_all': 2034, 'Res(A,f)': 1252, 'lambda^1': 1106, 'no_lambda': 888}

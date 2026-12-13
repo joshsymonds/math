@@ -1,0 +1,59 @@
+unsimplified P1 exponent decreasing in x on [0.05, 1]: True
+simplified vs unsimplified P1 at theta = 101/200: 2196.5 vs 2039.9; paper's 2^(1+500/49) = 2359.2
+paper's P2 at theta = 101/200 (kappa=3): sqrt q > 1630.9691 p  (= 600e p = 1630.9691 p)
+
+p | paper q>(600ep)^2 | SS q>685090p^2 | retuned (simplified Betti, Lemma 3 as stated, M<3n) | retuned + unsimplified binomial | retuned + unsimplified binomial + exact tail of (6) | constant h only (M<=2n-2), simplified Betti | constant h + unsimplified binomial + exact tail
+p=3: paper k=16 (q=4.305e+07, bound 2.394e+07); SS k=15 (q=1.435e+07, bound 6.166e+06)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 2370.19 = 790.063 p (theta*=0.5103), q > 5.6178e+06, smallest p^k: k=15 (q=1.435e+07)
+   retuned + unsimplified binomial: sqrt q > 2217.62 = 739.205 p (theta*=0.5110), q > 4.9178e+06, smallest p^k: k=15 (q=1.435e+07)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 2217.43 = 739.145 p (theta*=0.5110), q > 4.9170e+06, smallest p^k: k=15 (q=1.435e+07)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 2266.17 = 755.391 p (theta*=0.5072), q > 5.1355e+06, smallest p^k: k=15 (q=1.435e+07)
+   constant h + unsimplified binomial + exact tail: sqrt q > 2117.07 = 705.691 p (theta*=0.5077), q > 4.4820e+06, smallest p^k: k=14 (q=4.783e+06)
+p=5: paper k=12 (q=2.441e+08, bound 6.650e+07); SS k=11 (q=4.883e+07, bound 1.713e+07)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 2570.22 = 514.045 p (theta*=0.5159), q > 6.6060e+06, smallest p^k: k=10 (q=9.766e+06)
+   retuned + unsimplified binomial: sqrt q > 2410.58 = 482.116 p (theta*=0.5169), q > 5.8109e+06, smallest p^k: k=10 (q=9.766e+06)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 2410.31 = 482.063 p (theta*=0.5169), q > 5.8096e+06, smallest p^k: k=10 (q=9.766e+06)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 2404.23 = 480.845 p (theta*=0.5113), q > 5.7803e+06, smallest p^k: k=10 (q=9.766e+06)
+   constant h + unsimplified binomial + exact tail: sqrt q > 2250.26 = 450.053 p (theta*=0.5121), q > 5.0637e+06, smallest p^k: k=10 (q=9.766e+06)
+p=7: paper k=10 (q=2.825e+08, bound 1.303e+08); SS k=9 (q=4.035e+07, bound 3.357e+07)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 2761.53 = 394.504 p (theta*=0.5207), q > 7.6260e+06, smallest p^k: k=9 (q=4.035e+07)
+   retuned + unsimplified binomial: sqrt q > 2595.01 = 370.715 p (theta*=0.5220), q > 6.7341e+06, smallest p^k: k=9 (q=4.035e+07)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 2594.68 = 370.668 p (theta*=0.5220), q > 6.7323e+06, smallest p^k: k=9 (q=4.035e+07)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 2537.55 = 362.506 p (theta*=0.5150), q > 6.4391e+06, smallest p^k: k=9 (q=4.035e+07)
+   constant h + unsimplified binomial + exact tail: sqrt q > 2378.81 = 339.831 p (theta*=0.5160), q > 5.6588e+06, smallest p^k: k=8 (q=5.765e+06)
+p=11: paper k=9 (q=2.358e+09, bound 3.219e+08); SS k=8 (q=2.144e+08, bound 8.290e+07)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 3124.14 = 284.013 p (theta*=0.5287), q > 9.7603e+06, smallest p^k: k=7 (q=1.949e+07)
+   retuned + unsimplified binomial: sqrt q > 2944.40 = 267.673 p (theta*=0.5305), q > 8.6695e+06, smallest p^k: k=7 (q=1.949e+07)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 2943.97 = 267.634 p (theta*=0.5305), q > 8.6670e+06, smallest p^k: k=7 (q=1.949e+07)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 2792.69 = 253.881 p (theta*=0.5214), q > 7.7991e+06, smallest p^k: k=7 (q=1.949e+07)
+   constant h + unsimplified binomial + exact tail: sqrt q > 2624.70 = 238.609 p (theta*=0.5228), q > 6.8890e+06, smallest p^k: k=7 (q=1.949e+07)
+p=13: paper k=8 (q=8.157e+08, bound 4.496e+08); SS k=8 (q=8.157e+08, bound 1.158e+08)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 3297.53 = 253.656 p (theta*=0.5321), q > 1.0874e+07, smallest p^k: k=7 (q=6.275e+07)
+   retuned + unsimplified binomial: sqrt q > 3111.42 = 239.340 p (theta*=0.5341), q > 9.6809e+06, smallest p^k: k=7 (q=6.275e+07)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 3110.95 = 239.304 p (theta*=0.5341), q > 9.6780e+06, smallest p^k: k=7 (q=6.275e+07)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 2915.50 = 224.269 p (theta*=0.5242), q > 8.5001e+06, smallest p^k: k=7 (q=6.275e+07)
+   constant h + unsimplified binomial + exact tail: sqrt q > 2743.01 = 211.001 p (theta*=0.5258), q > 7.5241e+06, smallest p^k: k=7 (q=6.275e+07)
+p=101: paper k=6 (q=1.062e+12, bound 2.714e+10); SS k=5 (q=1.051e+10, bound 6.989e+09)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 9230.67 = 91.393 p (theta*=0.5892), q > 8.5205e+07, smallest p^k: k=4 (q=1.041e+08)
+   retuned + unsimplified binomial: sqrt q > 8832.15 = 87.447 p (theta*=0.5933), q > 7.8007e+07, smallest p^k: k=4 (q=1.041e+08)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 8831.27 = 87.438 p (theta*=0.5932), q > 7.7991e+07, smallest p^k: k=4 (q=1.041e+08)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 7171.81 = 71.008 p (theta*=0.5766), q > 5.1435e+07, smallest p^k: k=4 (q=1.041e+08)
+   constant h + unsimplified binomial + exact tail: sqrt q > 6844.42 = 67.767 p (theta*=0.5802), q > 4.6846e+07, smallest p^k: k=4 (q=1.041e+08)
+p=1009: paper k=5 (q=1.046e+15, bound 2.708e+12); SS k=4 (q=1.036e+12, bound 6.975e+11)
+   retuned (simplified Betti, Lemma 3 as stated, M<3n): sqrt q > 51771.74 = 51.310 p (theta*=0.6589), q > 2.6803e+09, smallest p^k: k=4 (q=1.036e+12)
+   retuned + unsimplified binomial: sqrt q > 50057.47 = 49.611 p (theta*=0.6644), q > 2.5058e+09, smallest p^k: k=4 (q=1.036e+12)
+   retuned + unsimplified binomial + exact tail of (6): sqrt q > 50056.34 = 49.610 p (theta*=0.6644), q > 2.5056e+09, smallest p^k: k=4 (q=1.036e+12)
+   constant h only (M<=2n-2), simplified Betti: sqrt q > 37198.75 = 36.867 p (theta*=0.6475), q > 1.3837e+09, smallest p^k: k=4 (q=1.036e+12)
+   constant h + unsimplified binomial + exact tail: sqrt q > 35913.13 = 35.593 p (theta*=0.6527), q > 1.2898e+09, smallest p^k: k=4 (q=1.036e+12)
+
+large-p behaviour: Phi(p)/(e kappa p / (1/2)) -> 1, i.e. sqrt q > 6e p (1+o(1)) for kappa=3 (6e = 16.310, (6e)^2 = 266.0)
+  p=1e3: Phi/p = 51.390 (theta*=0.65868);  constant-h Phi/p = 36.932
+  p=1e6: Phi/p = 28.173 (theta*=0.78945);  constant-h Phi/p = 19.118
+  p=1e12: Phi/p = 21.212 (theta*=0.88445);  constant-h Phi/p = 14.199
+  p=1e30: Phi/p = 18.067 (theta*=0.95138);  constant-h Phi/p = 12.052
+  p=1e100: Phi/p = 16.811 (theta*=0.98509);  constant-h Phi/p = 11.208
+compare: paper sqrt(q)/p > 600e = 1631.0;  SS sqrt(q)/p > sqrt(685090) = 827.7
+
+  p=3: retuned bound on q = 5.6178e+06  vs SS bound 6.1658e+06  ratio 0.911
+  p=5: retuned bound on q = 6.6060e+06  vs SS bound 1.7127e+07  ratio 0.386
+  p=7: retuned bound on q = 7.6260e+06  vs SS bound 3.3569e+07  ratio 0.227

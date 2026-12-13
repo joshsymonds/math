@@ -1,0 +1,4 @@
+q=3: monic f of degree 1..7: 3279 polys (2187 squarefree), Pellet mismatches: 0
+q=5: monic f of degree 1..5: 3905 polys (3125 squarefree), Pellet mismatches: 0
+q=7: monic f of degree 1..4: 2800 polys (2401 squarefree), Pellet mismatches: 0
+q=9: monic f of degree 1..4: 7380 polys (6561 squarefree), Pellet mismatches: 0
