@@ -39,8 +39,12 @@ def primitive_poly(p, N):
     T = (0, 1)
     order = p ** N - 1
     pf = prime_factors(order)
-    for tail in itertools.product(range(p), repeat=N):
-        f = tuple(tail) + (1,)
+    import random
+    rng = random.Random(12345 + N)
+    while True:
+        # random candidates (a lexicographic scan is very slow: for even N the constant term of a
+        # primitive polynomial is forced to be a primitive root of F_p, so most candidates fail)
+        f = tuple(rng.randrange(p) for _ in range(N)) + (1,)
         if f[0] == 0:
             continue
         # Rabin irreducibility
@@ -56,7 +60,6 @@ def primitive_poly(p, N):
             continue
         if all(R.powmod(T, order // l, f) != (1,) for l in pf):
             return f
-    raise ValueError
 
 
 class BigField:

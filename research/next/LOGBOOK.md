@@ -3989,3 +3989,16 @@ PrimitiveRootTest.out; primes-next-note revised (abstract, §1.2, new §4.2 + Co
 bibitems, fact-check block), 7 pp, 0 errors; D8 package rebuilt (abstract.txt 1877 chars, provenance,
 INSTRUCTIONS, zip, preview). D8 stays ON HOLD (lem:uniform still unreviewed). Not used: Carella 2025
 (J. Math. Cryptol.) unconditional (log p)^{1+ε} claim — unchecked, not relied on.
+
+## 13 Dec 2026 — twingold: review of Lichtman's F_q[T] twin-prime/Goldbach paper (Hexagon 2612.01398)
+
+Two background referee agents (elementary+numerics; étale cohomology), then a lead audit of what the text allows.
+Result: no error found. Prop 1 has two fillable gaps (constancy on strata = Sawin Lemmas 3.9–3.10; trace equality
+via monodromy-invariant filtration) and minor points; §1/§4/§5 identities all exact numerically (q=3..11, n≤8).
+Lead-checked: the threshold (600ep)² is Lemma 3's alone (d = j−k > n/200, t ≥ d/p, M < 3n ⇒ M/t < 600p < √q/e);
+Prop 1 needs only √q ≳ 2200. With J=⌊θn⌋: Prop 2 needs √q > 3ep/(θ−½), Prop 1 needs √q > 2^{1+5/(1−θ)}; nothing
+else depends on θ. Hence Theorem 1 for √q > Φ(p) = min_θ max(...): Φ(3)=2370, Φ(5)=2570, Φ(11)=3124,
+Φ(101)=9231, Φ(p)/p → 6e. Recomputed independently; matches referee-A. Φ(p)² < 685090p² ∀p≥3 (9% at p=3), so the
+re-tuned range strictly contains Sawin–Shusterman's; one power gained for p=5,11,13,101. As printed the paper
+covers no new q. Not a paper of ours: a comment. Files: research/twingold/{summary,feedback-draft}.md (draft
+NOT sent; user to decide). Referee-B's note that Sawin Prop 8.16 already implies Prop 1's statement is unchecked.

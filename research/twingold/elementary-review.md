@@ -37,16 +37,21 @@ All scripts are pure Python, with numpy for the large finite-field log tables an
 * **[GAP] items are all minor.** None is a hole in the logic.
   * G1: the notation is overloaded (D, m, A, a, R, eps). It does not cause an error, but it makes checking hard.
   * G2: the statement that analyticity of A_h on |z| <= sqrt q comes from H_h is implicit.
-  * G3: the "M < 3n" count should say that the punctures are counted with multiplicity over the two
-    factors and the shift. The true bound is M <= 2n - 2 + deg rad h.
-  * G4: Prop 1 as stated (a black box) does not expose the inequality that re-tuning needs.
+  * G3: Prop 1 as stated (a black box) does not expose the inequality that re-tuning needs.
+
+  The puncture bound M < 3n is correct as stated. In fact M <= 2n − 2 + deg rad h, and this is attained
+  (M = 3n − 3 was observed), so it cannot be improved uniformly in h. See 2.13.
 * **Numerical tests of Prop 1's key claim** (test (e)):
-  * The differences S_a(s) - S_b(s) were computed exactly for q = 3, 5, 7, 9 and s up to 7.
+  * The differences S_a(s) - S_b(s) were computed exactly over F_{q^s} for:
+    * q = 3, s <= 7 (D = 2..5);
+    * q = 5, s <= 5;
+    * q = 7, s <= 4;
+    * q = 9, s = 1 only.
   * They grow like about q^{sD/2}. That is well inside the claimed q^{s(D+1)/2} and far below the trivial q^{sD}.
-  * The one case where the claim is not automatic is D >= 3 (q=3, n=5, m=2, and n=6, 7). There it holds
-    with a large margin for s <= 7.
-  * For m = 1 (and for D = 1) the test is uninformative: there the claim is trivial, or the difference
-    is identically 0. Details are in Section 5.
+    For example, at q = 3, n = 7, m = 2 (D = 5), s = 7 the spread is 1.31e8. The claimed bound 3^{21} is
+    about 1.05e10, the trivial bound 3^{35} is about 5e16, and 3^{17.5} is about 2.2e8.
+  * For m = 1 and for D = 1 the test is uninformative: the difference is identically 0, or the claim is
+    no stronger than the trivial bound. Details are in Section 5.
 * **The paper's hypothesis q > (600ep)^2 is about 2.66*10^6 p^2.** This is *more* restrictive than
   Sawin–Shusterman's q > 685090 p^2 for every p (SS figure as given in the task; not re-checked against [1]).
   So as stated the theorem adds no new q.
@@ -131,7 +136,7 @@ Both held for 12 choices of h.
 For P∤h, (1 − 1/(|P|−1))/(1 − 1/|P|) = |P|(|P|−2)/(|P|−1)^2 = 1 − 1/(|P|−1)^2. Numerically,
 −Σ_{j≤J} j[z^j]A_h tends to S_q(h): at J = 36, q = 3, the error is 2e−15.
 
-**1.9 [OK] (with G2) [OK-num test_a] Cauchy bound and omega(R) = o(n).**
+**1.9 [OK] + [GAP-minor G2: an implicit step, easily filled] [OK-num test_a] Cauchy bound and omega(R) = o(n).**
 > "On |z| ≤ √q, each factor at P ∤ h is 1 + O_q(|P|^{−3/2}), and the factors at P | h contribute at most
 > (1 − q^{−1/2})^{−ω(h)} = q^{o(n)}. ... at most Σ_{a=1}^K q^a primes of degree ≤ K divide R, and at most
 > 2n/(K + 1) others do. Hence ω(R) = o(n) uniformly."
@@ -297,7 +302,7 @@ The excluded residue is s ≡ −c_{1,P}.
 This holds because Qv_0 − Bu = h. When P | h, the zeros of both characters coincide with the excluded
 residue, so "the point stays excluded" is right.
 
-**2.13 [OK] (with G3) [OK-num test_d (iii)] The puncture count.**
+**2.13 [OK] [OK-num test_d (iii)] The puncture count.**
 > "Since deg a_i < d + deg A_i, we have deg D_i ≤ d + 2 deg A_i. The character factors contribute at most
 > 2(d + deg Q + deg B) = 2n punctures, the shift at most deg rad h < n, so M < 3n."
 
@@ -368,7 +373,7 @@ absorbed. The second term uses εt >= εd/p > εn/(200p). Correct.
 
 None of this causes an error. A revision should rename them.
 
-**G4 [GAP, for re-tuning only]** Prop 1 is stated only for q > (600ep)^2 with the specific δ. Any change of J needs the
+**G3 [GAP, for re-tuning only]** Prop 1 is stated only for q > (600ep)^2 with the specific δ. Any change of J needs the
 inequality inside its proof, |S_a(1) − S_b(1)| <= n 2^{D+5n+2} q^{(D+1)/2}, and that sits in the other
 reviewer's scope. This is easy to fix: restate Prop 1 with that explicit bound.
 
@@ -400,7 +405,7 @@ reviewer's scope. This is easy to fix: restate Prop 1 with that explicit bound.
        (P1)  sqrt q > 2^{1 + 5/(1−θ)}   (strict; then some δ>0 works and the factor n is absorbed).
 
    Doing the bookkeeping directly, as Σ_{j≤J} j q^j × (the Prop 1 error at m = j), gives the same
-   condition. This step **uses the internal inequality of the Prop 1 proof** (G4), not Prop 1's statement.
+   condition. This step **uses the internal inequality of the Prop 1 proof** (G3), not Prop 1's statement.
 2. **Progression error** n^2 q^{n−δ(n−J)}: saving δ(1−θ) > 0. There is no further condition.
 3. **Cauchy main-term error** n q^{n−J/2+o(n)}: saving θ/2 > 0. There is no condition.
 4. **Prop 2.** j >= J+1 > θn and k <= n/2 give d > (θ − 1/2)n. This is exact with the floor, and
@@ -435,7 +440,7 @@ This confirms the task's back-of-envelope reading, and I found no other place wh
   the bound drops from 2196.5 to 2039.9. As θ → 1/2 the floor drops from 2^{11} = 2048 to about 1906.
   **For every p this method needs q > 3.6·10^6 at the very least.**
 * **(b) Exact tail of (6).** Use Σ_{i≥t−1} C(M,i) q^{−i/2} with C(μt,t) ≈ (μ^μ/(μ−1)^{μ−1})^t instead of
-  (eμ)^t. The condition becomes sqrt q > μ^μ/(μ−1)^{μ−1} ≈ e(μ − 1/2). This is negligible: Phi(3) moves
+  (eμ)^t. The condition becomes sqrt q > μ^μ/(μ−1)^{μ−1} ≈ e(μ − 1/2). This is negligible: on top of (a), Phi(3) moves
   from 2217.62 to 2217.43.
 * **(c) M.** In general, M <= 2n − 2 + deg rad h. For **constant h** (twin primes with h ∈ F_q^×),
   M <= 2n − 2, so (P2) becomes sqrt q > 2ep/(θ−1/2). Uniformly over deg h < n, 3n − 3 is attained (2.13).
@@ -462,15 +467,17 @@ The "q >" column gives the real-number bound, and k is the smallest exponent wit
 What the table shows:
 * The paper's own hypothesis is worse than SS for every p: (600e)^2 = 2.66·10^6 against 6.85·10^5.
 * The re-tuned real bound Phi(p)^2 is below 685090 p^2 for every p >= 3, since Phi(p)/p is decreasing.
-  So "Theorem 1 holds for q > 685090 p^2" is a true corollary of the re-tuning. At p = 3 the margin is only 9%
+  So "Theorem 1 holds for q > 685090 p^2" follows from the re-tuning, given the black boxes and the inequality of G3. At p = 3 the margin is only 9%
   (5.618e6 against 6.166e6).
 * In terms of the smallest power, the re-tuning gains one power over SS for p = 5, 11, 13 and 101. It is
   equal for p = 3, 7 and 1009. It gains a further power only for constant h and with all the
   sharpenings (p = 3: 3^14, p = 7: 7^8).
 
 **Limit as p → ∞.** θ_p → 1 and Phi(p)/p → 3e/(1/2) = 6e ≈ 16.31, i.e. q > (6e)^2 p^2 (1+o(1)) ≈ 266 p^2.
-For constant h the limit is 4e ≈ 10.87 (about 118 p^2). The convergence is very slow, roughly
-Phi(p)/p ≈ 6e(1 + 10/log_2(6ep)):
+For constant h the limit is 4e ≈ 10.87 (about 118 p^2). The convergence is very slow. From 2^{1+5/(1−θ)}(θ−1/2) = 3ep one gets
+1 − θ_p ≈ 5/log_2(6ep), so Phi(p)/p ≈ 6e(1 + 10/log_2(6ep)) for very large p. That estimate is only
+asymptotic: at p = 10^100 it gives 16.79 against the true 16.81, but at p = 10^3 it gives 27.9 against
+the true 51.4. Exact values:
 
 | p | Phi(p)/p |
 |---|---|
@@ -486,7 +493,94 @@ For comparison, SS has sqrt q/p > 827.7 and the paper 1631.0.
 
 ## 5. Numerical test of Prop 1's key claim (test (e), `scripts/test_e_prop1.py`, output `test_e_output.txt`)
 
-RESULTS_E_PLACEHOLDER
+**Setup.** g is monic squarefree of degree m and a, b are units mod g defined over F_q. D = n − m and Q = q^s. Define
+
+    S_a(s) = Σ_{F ∈ M_n(F_Q), F ≡ a mod g} Λ_Q(F),     spread(s) = max_{a,b} |S_a(s) − S_b(s)|.
+
+The proof of Prop 1 claims S_a(s) − S_b(s) = Σ c_α α^s with every |α| <= q^{(D+1)/2}. So the claim
+predicts spread(s) = O(Q^{(D+1)/2}). The trivial size is Q^D. Square-root cancellation would give Q^{D/2}.
+
+**Three independent computations, cross-validated:**
+* **E1** is the definition. It factors every monic F of degree n over F_q (s = 1), and over F_9 for q = 3, s = 2.
+* **E2** is the "fixed tuple" count: S_a(s) = #{x ∈ F_{Q^n} : charpoly_{F_{Q^n}/F_Q}(x) ≡ a mod g}. Here
+  F(α) = Π_i(α − x^{Q^i}) is computed from discrete logs in F_{p^{sn}} (sn <= 16). It covers both split g
+  and irreducible g with roots in F_{q^2}.
+* **E3** works for split g = (T−α_1)(T−α_2) only. It is the exact character formula
+  S_c(s) = (Q−1)^{−2}[Q^n − 2 + (−1)^{n+1} Σ_{χ≠1} χ̄(c) S_1(χ)^n], where
+  S_1(χ) = Σ_{y∈F_Q} χ_1(α_1−y)χ_2(α_2−y). The formula follows from the Hasse–Davenport relation and is
+  evaluated with a 2D FFT. The output is an integer to within 4e−3 in every case, so the rounding is unambiguous.
+
+**Validation.** E1 = E2 on every unit for q = 3 at s = 1 and 2, for:
+* n = 4 and 5 with g = T(T−1);
+* n = 4 with g = T^2+1 (irreducible);
+* n = 4 with g = T^3−T.
+
+E3 = E2 wherever both were run: g = T(T−1), n = 4 and 5, s = 1 and 2 in the validation block, and also
+s = 3, 4 (n = 4) and s = 3 (n = 5) in the growth tables, plus q = 3 with n = 6 at s <= 2, and q = 5, 7 with n = 4 at s <= 2. E2 and E3 produce identical spreads there.
+
+**Prop 1 main term at s = 1 (E1).** These are tiny cases, uninformative about the exponent, and given
+for the record. The paper's constant n 2^{D+5n+2} dwarfs everything here.
+
+| q | n | m | D | #g | max \|S_a(1) − q^n/φ(g)\| | max spread | q^D | q^{(D+1)/2} | q^{D/2} |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | 1 | 2 | 3 | 0.50 | 0 | 9 | 5.2 | 3.0 |
+| 3 | 4 | 2 | 2 | 6 | 4.12 | 7 | 9 | 5.2 | 3.0 |
+| 3 | 5 | 2 | 3 | 6 | 5.62 | 11 | 27 | 9.0 | 5.2 |
+| 3 | 6 | 2 | 4 | 6 | 12.12 | 23 | 81 | 15.6 | 9.0 |
+| 3 | 6 | 3 | 3 | 12 | 21.56 | 30 | 27 | 9.0 | 5.2 |
+| 3 | 7 | 2 | 5 | 6 | 21.62 | 43 | 243 | 27.0 | 15.6 |
+| 3 | 7 | 3 | 4 | 12 | 28.12 | 49 | 81 | 15.6 | 9.0 |
+| 5 | 5 | 2 | 3 | 12 | 20.21 | 40 | 125 | 25.0 | 11.2 |
+| 7 | 5 | 2 | 3 | 12 | 43.14 | 75 | 343 | 49.0 | 18.5 |
+| 9 | 5 | 2 | 3 | 12 | 78.11 | 150 | 729 | 81.0 | 27.0 |
+
+(The full list is in `test_e_output.txt`.) For m = 1 the error is exactly 1/(q−1): S_a(1) = (q^n−1)/(q−1)
+for every a, by surjectivity of the norm.
+
+**Growth in s (the real test).** The table gives spread(s) for the split modulus g = T(T−1), with D = n − 2.
+For D = 2 the claim (exponent 1.5) sits between the trivial exponent 2 and the square-root exponent 1.
+For D >= 3 the claim is the only thing ruling out weights D+2..2D. The last column is
+log_q(spread(s_max))/s_max, the apparent growth exponent.
+
+| q | n | D | s = 1 | 2 | 3 | 4 | 5 | 6 | 7 | claim exp. (D+1)/2 | trivial D | observed exp. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 4 | 2 | 1 | 29 | 71 | 401 | 479 | 1709 | 1849 | 1.5 | 2 | 0.98 |
+| 3 | 5 | 3 | 1 | 61 | 719 | 239 | 6001 | 54181 | 159179 | 2 | 3 | 1.56 |
+| 3 | 6 | 4 | 1 | 347 | 2881 | 10933 | 287401 | 4561397 | 7895999 | 2.5 | 4 | 2.07 |
+| 3 | 7 | 5 | 1 | 547 | 4283 | 332347 | 3800999 | 73095623 | 131465040 | 3 | 5 | 2.43 |
+| 5 | 4 | 2 | 12 | 68 | 728 | 3200 | 14958 | – | – | 1.5 | 2 | 1.19 |
+| 5 | 5 | 3 | 30 | 709 | 5905 | 90010 | 610275 | – | – | 2 | 3 | 1.66 |
+| 7 | 4 | 2 | 23 | 278 | 1976 | 14528 | – | – | – | 1.5 | 2 | 1.23 |
+| 7 | 5 | 3 | 60 | 1969 | 57360 | 498375 | – | – | – | 2 | 3 | 1.69 |
+
+The ratio spread(s)/Q^{(D+1)/2} stays below 1.43 at every computed point, and is 0.013 to 0.12 at
+the largest s. Against Q^{D/2} the ratio stays in [0.06, 9.1] with no upward trend.
+
+Other moduli (E2, s <= 4):
+
+| case | s = 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| q = 3, n = 4, irreducible g = T^2+1 (D = 2) | 7 | 29 | 106 | 488 |
+| q = 3, n = 5, g = T^3 − T (D = 2) | 0 | 0 | 0 | – |
+| q = 3, n = 3, g = T (m = 1, D = 2) | 0 | 0 | 0 | 0 (and 0 at s = 5) |
+
+The q = 3, n = 4, irreducible g row grows like the split case. The two rows that are identically 0 are
+uninformative. For m = 1 this is the exact norm equidistribution, which is classical. For the
+q = 3, n = 5, g = T^3 − T row I did not look for the reason.
+
+**Reading.** In every case the differences grow like about Q^{D/2}: the observed exponent is within
+about 0.25 of D/2, and noisy at these sizes. The larger deviations are for q = 5, 7, where only s <= 4 or 5 is available. That is consistent with the claim (D+1)/2 with room to
+spare, and far from the trivial D.
+
+The informative cases are D = 3, 4 and 5 (q = 3, n = 5, 6, 7; q = 5, 7, n = 5). An eigenvalue of weight
+2D − 1, e.g. |α| = 3^{2.5} for D = 3, would give spread of order 15.6^7 ≈ 2·10^8 at s = 7. The observed
+value is 1.6·10^5.
+
+So **[OK-num] within these tiny cases** the conclusion of Prop 1's pole argument holds, and is in fact
+consistent with the stronger Q^{D/2}. This is evidence about the conclusion only, not about the étale
+argument. With s <= 7 one cannot exclude an eigenvalue of weight in (D, D+1] with a small coefficient,
+and nothing here tests large n.
+
 
 ---------------------------------------------------------------------------------------------------
 

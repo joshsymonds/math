@@ -1,15 +1,15 @@
-# Lichtman, "A short proof of the twin prime and Goldbach conjectures over F_q[T]" (Hexagon 2612.01398v1) — review in progress
+# Lichtman, "A short proof of the twin prime and Goldbach conjectures over F_q[T]" (Hexagon 2612.01398v1) — review
 
-Status (13 Dec 2026): **two independent AI referee reports, NOT yet audited by the session lead; nothing here
-is a claim of this project.** The paper is unrefereed (6 pp, 12 Dec 2026, "developed over several discussions
-with GPT 6.0–6.2 Astra"). Our aim is to check it line by line and, if the proof survives, to see how far its
-q-threshold q > (600ep)² can be lowered by re-tuning the divisor split J = ⌊θn⌋.
+Status (13 Dec 2026): reviewed by two independent AI referees and audited by the session lead where the text
+allowed hand-checking. **Start with `summary.md`.** Nothing here is a claim of this project; the paper is
+unrefereed (6 pp, 12 Dec 2026).
 
-- `cohomology-review.md` — Prop 1, Lemmas 1–3 (étale cohomology). Verdict as written by the reviewer: no fatal
-  error; two fillable gaps (G1, G2); minor points; Prop 1 is not what sets the q-threshold.
-- `elementary-review.md`, `scripts/`, `*_output.txt`, `retune_output.txt` — §1, §4–5 (elementary parts,
-  Pellet, Lemma 3 arithmetic), numerical sanity checks over small F_q, and the re-tuning computation.
-  May be incomplete at the time of this commit (reviewer still running).
+One-line result: no error found; the paper's stated range q > (600ep)² is weaker than Sawin–Shusterman's
+q > 685090p², but the constant is set by Lemma 3 alone, and re-tuning the divisor split J = ⌊θn⌋ gives
+Theorem 1 for √q > Φ(p) = min_θ max(2^{1+5/(1−θ)}, 3ep/(θ−½)), which strictly contains the Sawin–Shusterman
+range and gains one power of p for p = 5, 11, 13, 101 (lead-checked bookkeeping, numerics recomputed).
 
-Known external context: Sawin–Shusterman (Annals 2022) prove the same for q > 685090 p²; Gou–Wang–Xu
-(arXiv 2611.18825) for every odd prime power q > 10^200. An audited summary will replace this file.
+- `summary.md` — audited summary with status tags (what the lead checked, what rests on a referee).
+- `cohomology-review.md` — Prop 1, Lemmas 1–3 (étale cohomology): two fillable gaps, minor points, proposals.
+- `elementary-review.md`, `scripts/`, `*_output.txt`, `retune_output.txt` — §1, §4–5, numerics, re-tuning.
+- `feedback-draft.md` — draft message to the author; **not sent**, pending the repository owner's decision.
