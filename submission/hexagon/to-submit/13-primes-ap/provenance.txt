@@ -17,10 +17,23 @@ congruence written as one product and one chain. This uniform-in-q count is NOT 
 against his definitions as printed in his PDF; we have not read his Lean development of Theorem 10.4 or of
 Corollary 10.5, which he reports in a development checkout rather than in the tagged release.
 
-The only machine-checked component is an elementary Mathlib-only Lean 4 file (research/primes-next/
-LeastPrimeAP.lean; sorry-free; #print axioms shows only propext, Classical.choice, Quot.sound) proving the
-one fact the bisection uses: the count of solutions up to a threshold is monotone and becomes positive
-exactly at the least solution. It does not formalise the engine, Ni's theorem, or the uniform count.
+The only machine-checked components are two elementary Mathlib-only Lean 4 files (research/primes-next/
+LeastPrimeAP.lean and PrimitiveRootTest.lean; sorry-free; #print axioms shows only propext,
+Classical.choice, Quot.sound). The first proves the one fact the bisection uses: the count of solutions up
+to a threshold is monotone and becomes positive exactly at the least solution. The second proves that the
+classical primitive-root test (g^((p-1)/q) != 1 for every prime q dividing p-1) is correct and complete and
+that the least primitive root exists. Neither formalises the engine, Ni's theorem, the uniform count, any
+running time, or any statement about GRH.
+
+The paper's Corollary 4.2 (added 13 December 2026) is DOUBLY CONDITIONAL and is a composition of three known
+results: given the generalised Riemann hypothesis for Dirichlet L-functions and the engine, the least
+primitive root modulo p is found deterministically in time 2^{O(b/sqrt(log b)}) = p^{o(1)}, by factoring
+p-1 with our subexponential minFac machine and searching g = 1, 2, ... with the classical test, whose length
+is (log p)^{O(1)} by Shoup's 1992 theorem under GRH. GRH was claimed by OpenAI on 11-12 December 2026 with
+a Lean development (github.com/openai/math, commit 0a7d702b); we have NOT built that development and checked
+it only textually. Shoup's theorem was verified from the indexed full text of his paper and from three
+independent restatements in the literature, not from a re-read of his proof. If the GRH claim fails, the
+corollary falls and the paper's unconditional statement (Burgess's p^{1/4+eps} stands) is the whole story.
 
 Prior-art figures (enumeration cost q^{L-1+o(1)}, or q^{1+o(1)} under GRH via Bach-Sorenson; Xylouris's
 constant L = 5.18) were checked against the literature by web search; the classical references are cited
@@ -30,6 +43,6 @@ not part of any proof.
 Everything is conditional on Ni's general theorem and on the 2026 subexponential #SAT algorithm of
 Anthropic, both unrefereed and under review. The result says nothing about the distribution or infinitude
 of primes in progressions, proves no case of GRH, and improves no bound on Linnik's constant (it uses one).
-The constants are astronomical. The Lean file and research notes are public at
+The constants are astronomical. The Lean files and research notes are public at
 https://github.com/xennygrimmato/eth-hamiltonicity, committed at
-83e4c31b68e8b9c8b0ef80c5c6ab6c5d1d78f1b1.
+5a57a87f52951f6aa6f8f655d1aca78372821f14.

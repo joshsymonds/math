@@ -33,7 +33,7 @@ undone item each day, in this order:
 | 6 | `D6-crossover` | `hexagon-crossover-note.zip` | 11 pages | new deposit |
 | 7 | `D7-quantum-lb` | `hexagon-quantum-lb-note.zip` | 11 pages | new deposit |
 | any | `R1-hc-revision` | `hexagon-hc-paper-v2.zip` | 30 pages | **revision** of existing record 2610.00672 |
-| — | `D8-primes-ap` | `hexagon-primes-ap-note.zip` | 6 pages | **ON HOLD, do not deposit** (see below) |
+| — | `D8-primes-ap` | `hexagon-primes-ap-note.zip` | 7 pages | **ON HOLD, do not deposit** (see below) |
 
 Titles, for the duplicate check (exact form titles are in each `INSTRUCTIONS.md`):
 
