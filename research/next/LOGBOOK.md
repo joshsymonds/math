@@ -3968,3 +3968,24 @@ Correction boxes are at the top of survey.md and least-prime-ap.md. Verified: ch
 PASSED; LeastPrimeAP.lean (Mathlib-only, 3 elementary lemmas: count monotone, count>0 ⇔ least solution ≤ x)
 compiles, axioms ⊆ {propext, Classical.choice, Quot.sound}; paper fresh-compiles, 0 errors, no overfull, 6 pp.
 Honest size: a short composition of Ni's theorem with one encoding step and Linnik. Not packaged for Hexagon.
+
+## 13 Dec 2026 — primes-next: primitive roots under the claimed GRH (correction + conditional corollary)
+
+Trigger: OpenAI's math repo (commit 0a7d702ba, 12 Dec) added "ERH for Dedekind zeta functions" (145 pp) with a
+Lean development whose FormalConjectures.lean proves `generalized_riemann_hypothesis` for primitive Dirichlet
+characters (textual check only: no sorry/axiom/native_decide in the directory; NOT built by us; README calls it
+raw research data). Alpöge's 7 Dec statements-only release also lists ERH.
+Consequence for the on-hold primes-AP note (D8): its sentence "combining with subexponential factoring leaves
+Burgess's p^{1/4+ε} unchanged" was only true unconditionally. Under GRH the least primitive root is
+(log p)^{O(1)} (Wang 1961 O(ω^6 log²p); Shoup 1992 Thm 1.3 O(ω^4 (log ω+1)^4 log²p) — confirmed from the
+indexed full text and from Martin 1997, McGown–Treviño–Trudgian 2016, Grossman ECCC TR15-207; Shoup's PDF
+itself not retrievable here). So factor p−1 (iterated minFac_TM_rate, 2^{O(b/√log b)}) + classical test +
+search = deterministic least primitive root in p^{o(1)}, DOUBLY conditional (GRH claim + engine). Composition of
+three known results; stated as Cor 4.2 of the note, not a separate paper. Hexagon search: nobody states it.
+Done: research/primes-next/primitive-roots.md rewritten (§0 correction, §3 amended, table updated);
+PrimitiveRootTest.lean (Mathlib only: orderOf g = p−1 ↔ ∀ prime q∣p−1, g^((p−1)/q) ≠ 1; least primitive root
+exists, is minimal, 0 < g(p) < p) compiles, axioms {propext, Classical.choice, Quot.sound}, output in
+PrimitiveRootTest.out; primes-next-note revised (abstract, §1.2, new §4.2 + Cor 4.2, conclusion, 5 new
+bibitems, fact-check block), 7 pp, 0 errors; D8 package rebuilt (abstract.txt 1877 chars, provenance,
+INSTRUCTIONS, zip, preview). D8 stays ON HOLD (lem:uniform still unreviewed). Not used: Carella 2025
+(J. Math. Cryptol.) unconditional (log p)^{1+ε} claim — unchecked, not relied on.

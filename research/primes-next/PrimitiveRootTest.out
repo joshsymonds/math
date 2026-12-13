@@ -1,0 +1,6 @@
+'PrimitiveRootTest.orderOf_eq_iff_pow_div_prime_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveRootTest.orderOf_eq_iff_zpowers_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveRootTest.exists_primRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveRootTest.leastPrimRoot_isPrimRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveRootTest.not_isPrimRoot_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitiveRootTest.leastPrimRoot_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

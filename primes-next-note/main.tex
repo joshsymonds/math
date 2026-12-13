@@ -73,8 +73,12 @@ non-residue reduces because ``$g$ is a square'' is the degree-two condition $\ex
 single product (and it is already machine-checked and polynomial-time by other routes); but a
 \emph{primitive root} requires $g$ to be a non-$q$-th-power for every prime $q\mid p-1$, including the
 largest, whose test $\exists y:g\equiv y^{q}$ needs $\Theta(\log p)$ products and is not a constant-size
-description. Hence the counting route gives no primitive root in $p^{o(1)}$, and combining it with
-subexponential factoring of $p-1$ leaves the classical $p^{1/4+\varepsilon}$ bound of Burgess unchanged. We
+description. Hence the counting route gives no primitive root in $p^{o(1)}$. Primitive roots are reached
+instead by search: factoring $p-1$ with our subexponential machine makes each candidate testable, and the
+search length is the least primitive root, which is $p^{1/4+\varepsilon}$ unconditionally (Burgess) but
+$(\log p)^{O(1)}$ under the generalised Riemann hypothesis (Wang, Shoup). Since OpenAI now claims GRH with a
+Lean development, we record the resulting conditional corollary: a deterministic primitive root in
+$2^{O(b/\sqrt{\log b})}=p^{o(1)}$, conditional on that claim and on the engine, neither refereed. We
 state the positive result, prove the elementary reductions it needs, verify the identities numerically, and
 delimit exactly what does not follow. The constants are astronomical and the result is of no practical use.
 \end{abstract}
@@ -142,12 +146,17 @@ note~\cite{TulCN26} and polynomial-time from \Oa's quasi-Riemann hypothesis~\cit
 $g$ must be a non-$q$-th-power for each such $q$; the largest prime factor of $p-1$ is of size $\Theta(p)$
 for a safe prime $p=2q+1$, and the test $\exists y:g\equiv y^{q}\pmod p$ then needs $\Theta(\log p)$
 products. That is not a constant-size description: it drives the engine's time to
-$2^{O(b^{2}/\sqrt{\log b})}\gg 2^{b}=p$. So the counting route gives no primitive root in $p^{o(1)}$, and
-combining it with our subexponential factoring of $p-1$ (which makes \emph{testing} a candidate cheap but
-not the \emph{search}) leaves the classical deterministic bound $p^{1/4+\varepsilon}$ of
-Burgess~\cite{Burgess62}\nr{} unchanged. \Cref{sec:limits} makes this precise; it is the honest reason the
-positive result stops where it does, and it distinguishes \cref{thm:main} from the non-residue results of
-our class-number note.
+$2^{O(b^{2}/\sqrt{\log b})}\gg 2^{b}=p$. So the counting route gives no primitive root in $p^{o(1)}$. What
+remains is \emph{search}: our subexponential factoring of $p-1$ makes each candidate testable in
+$\mathrm{poly}(b)$, and the search runs to the least primitive root $g(p)$. Unconditionally the best bound is
+Burgess's $g(p)=O(p^{1/4+\varepsilon})$~\cite{Burgess62}\nr, so nothing improves; under the generalised
+Riemann hypothesis $g(p)=O\bigl(\omega(p-1)^{4}(\log\omega(p-1)+1)^{4}\log^{2}p\bigr)=(\log p)^{O(1)}$
+(Shoup~\cite{Shoup92}, after Wang~\cite{Wang61}\nr), and the total is $\rate$. The first version of this
+note dismissed the GRH case in a parenthesis. Between its two versions OpenAI released a manuscript and Lean
+development claiming GRH for Dirichlet $L$-functions~\cite{OAIgrh}; we have not built or checked it, but it
+makes the conditional corollary worth stating (\cref{cor:primroot}). \Cref{sec:limits} makes both halves
+precise; the obstruction is the honest reason \cref{thm:main}'s \emph{method} stops where it does, and it
+distinguishes \cref{thm:main} from the non-residue results of our class-number note.
 
 \subsection{What this is and is not} \Cref{thm:main} is an exact computation of a single integer
 $\lp(q,a)$, conditional on two unrefereed developments; it says nothing about the distribution of primes in
@@ -159,7 +168,8 @@ elsewhere. The uniformity step (\cref{lem:uniform}) is ours and is the part most
 
 \subsection*{Outline} \Cref{sec:engine} recalls the two primitives we compose: \Ni's general counting theorem, specialised to progressions uniformly in $q$
 (\textsc{Count}), and the bisection search (\textsc{Find}). \Cref{sec:reduction} proves \cref{thm:main}.
-\Cref{sec:limits} proves the primitive-root obstruction and lists limitations. \Cref{sec:related,sec:concl}
+\Cref{sec:limits} proves the primitive-root obstruction, states the conditional search corollary, and lists
+limitations. \Cref{sec:related,sec:concl}
 cover related work and conclusions.
 
 % =====================================================================
@@ -315,10 +325,11 @@ $2^{O(b^{2}/\sqrt{\log b})}\gg2^{b}=p$, and \textsc{Count} is blocked; so is \te
 Neither \textsc{Count} nor \textsc{Find} yields a primitive root modulo $p$ in time $p^{o(1)}$: the
 primitive-root condition is not a constant-size arithmetic description, because it forces an
 $\exists y:g\equiv y^{q}$ clause for the largest prime $q\mid p-1$, of degree $q$ which is $\Theta(p)$ for a
-positive proportion of primes. Combining with subexponential factoring does not help: factoring $p-1$ in
-$p^{o(1)}$~\cite{TulFac26} makes a single candidate testable in $\mathrm{poly}(\log p)$, but the
-deterministic \emph{search} still runs to the least primitive root, bounded only by Burgess's
-$p^{1/4+\varepsilon}$~\cite{Burgess62}\nr, so the total stays $p^{1/4+\varepsilon}$.
+positive proportion of primes. Combining with subexponential factoring does not change this: factoring
+$p-1$ in $p^{o(1)}$~\cite{TulFac26} makes a single candidate testable in $\mathrm{poly}(\log p)$, but the
+deterministic \emph{search} still runs to the least primitive root $g(p)$, bounded unconditionally only by
+Burgess's $p^{1/4+\varepsilon}$~\cite{Burgess62}\nr, so without further hypotheses the total stays
+$p^{1/4+\varepsilon}$.
 \end{proposition}
 
 \noindent The contrast is exact: the least quadratic non-residue is the $q=2$ case, where
@@ -326,12 +337,52 @@ $\exists y:g\equiv y^{2}$ is one product, which is why it \emph{does} reduce (an
 in~\cite{TulCN26}, and polynomial-time from~\cite{OAIqrh}). Degree two, yes; the degree of a large prime
 factor of $p-1$, no.
 
+\subsection{The search route under GRH}\label{sec:primroot-grh} The obstruction is to the engine, not to the
+problem. The classical deterministic algorithm for a primitive root is: factor $p-1$; for $g=1,2,3,\dots$
+test $g^{(p-1)/q}\not\equiv1\pmod p$ for every prime $q\mid p-1$; output the first $g$ that passes. The test
+is correct and complete, and the output is the least primitive root $g(p)$; we have checked these two
+elementary facts in Lean against Mathlib alone
+(\texttt{research/primes-next/PrimitiveRootTest.lean}: \texttt{orderOf\_eq\_iff\_pow\_div\_prime\_ne\_one},
+\texttt{leastPrimRoot}, \texttt{not\_isPrimRoot\_of\_lt}; sorry-free, axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}). Its cost is the factoring step plus $g(p)$ tests of
+$\omega(p-1)=O(b/\log b)$ modular exponentiations each. Under the generalised Riemann hypothesis for
+Dirichlet $L$-functions, Wang~\cite{Wang61}\nr{} proved $g(p)=O(\omega(p-1)^{6}\log^{2}p)$ and
+Shoup~\cite{Shoup92} improved it to $g(p)=O\bigl(\omega(p-1)^{4}(\log\omega(p-1)+1)^{4}\log^{2}p\bigr)$, both
+$(\log p)^{O(1)}$; Grossman~\cite{Grossman15} already remarks that, given the factorisation of $p-1$, GRH
+makes this brute force polynomial-time. The only missing piece was deterministic factoring of $p-1$, which
+our factoring note supplies at the rate $\rate$ by iterating \texttt{minFac\_TM\_rate} at most $b$ times
+(the single step is machine-checked relative to \A; the iteration is on paper).
+
+\begin{corollary}[deterministic primitive root in $p^{o(1)}$; on paper, doubly conditional]\label{cor:primroot}
+Assume GRH for Dirichlet $L$-functions and \A's counting engine. Then there is a deterministic algorithm
+that, given a prime $p$ with $b$ bits, outputs the least primitive root modulo $p$ in time $\rate=p^{o(1)}$.
+The factoring step is the bottleneck; the search is polynomial.
+\end{corollary}
+
+\noindent This is a composition of three known things and we claim no more for it. Its interest is only
+that both hypotheses are now \emph{claimed} with Lean developments: the engine by \A{} (under review), and
+GRH by OpenAI's 11--12 December 2026 release~\cite{OAIgrh}, whose \texttt{FormalConjectures.lean} states
+\texttt{generalized\_riemann\_hypothesis} for primitive Dirichlet characters, exactly the hypothesis Shoup
+uses (every non-trivial character modulo a prime is primitive). We have not built that development, have
+checked it only textually (no \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide} in its directory),
+and its authors describe it as raw research data that could have issues. If both claims hold, the
+deterministic benchmark moves from $p^{1/4+\varepsilon}$ (Burgess; Shparlinski's $q^{1/4+\varepsilon}$ for
+general $\mathbb{F}_q$~\cite{Shparlinski96}\nr) to $p^{o(1)}$; Grossman's
+$\exp(O(\sqrt{\log p\log\log p}))$ algorithm~\cite{Grossman15} is faster but pseudo-deterministic
+(randomised), so it is not displaced. A Hexagon catalogue search found no such statement. If the GRH claim
+fails, \cref{prop:noprimroot} is the whole story.
+
 \subsection{Limitations of \cref{thm:main}}
 \begin{itemize}
 \item \emph{Conditional.} It rests on \A's engine (under review), on \Ni's Theorem~10.4 (whose Lean proof
 \Ni{} reports in a development checkout, not the tagged release; we have not read it) and on our
 uniformity step \cref{lem:uniform}, which \Ni{} does not state. Only \Ni's plain prime count, and our twin
-instance~\cite{TulCon26}, are machine-checked in releases we have read. This note is not formalised.
+instance~\cite{TulCon26}, are machine-checked in releases we have read. This note is not formalised beyond
+two elementary Mathlib-only files (\texttt{LeastPrimeAP.lean}, \texttt{PrimitiveRootTest.lean}), which
+check the bisection monotonicity and the primitive-root test, not the engine, the uniform count, or any
+running time.
+\item \emph{\Cref{cor:primroot} is doubly conditional.} It adds GRH, claimed by OpenAI in a development we
+have not built, to the engine; its content is the composition of three known results.
 \item \emph{One integer, no distribution.} It outputs $\lp(q,a)$; it proves nothing about GRH, about the
 true size of $\lp(q,a)$, or about Linnik's constant, which it assumes.
 \item \emph{Galactic.} $C$ is astronomical and the machine uses exponential space; it beats enumeration only
@@ -371,9 +422,12 @@ $\lp(q,a)$ in $q^{o(1)}$, unconditional on GRH, where enumeration gave $q^{1+o(1
 $q^{L-1+o(1)}$ (unconditional). The same count-then-bisect pattern finds the least
 solution of any prime pattern with an a-priori polynomial existence bound. It stops sharply at
 multiplicative conditions of growing degree: the least quadratic non-residue reduces (degree two), the least
-primitive root does not (a prime factor of $p-1$ of size $\Theta(p)$), and factoring does not close the gap.
-The honest summary is a conditional, galactic exact computation of one integer; it says nothing about the
-infinitude or distribution of primes in progressions.
+primitive root does not (a prime factor of $p-1$ of size $\Theta(p)$). For primitive roots the engine
+contributes only through factoring $p-1$; the search length is then Burgess's $p^{1/4+\varepsilon}$
+unconditionally and $(\log p)^{O(1)}$ under GRH, so the claimed GRH would make the least primitive root
+deterministic in $p^{o(1)}$ (\cref{cor:primroot}, doubly conditional). The honest summary is a conditional,
+galactic exact computation of one integer, plus a conditional corollary on primitive roots; it says nothing
+about the infinitude or distribution of primes in progressions.
 
 \section*{Acknowledgements}
 This note was prepared with AI assistance (Claude Code) in sessions directed by the author; the method is
@@ -416,6 +470,26 @@ OpenAI, \emph{The {E}xponential {T}ime {H}ypothesis is false}, preprint dated 17
 \bibitem{OAIqrh}
 OpenAI, \emph{The quasi-Riemann hypothesis}, catalogue entry 003, preprint dated 30~September 2026; stated
 consequence: the least quadratic non-residue $n(p)\le C(\log p)^{A}$ for absolute $A,C$.\nr
+
+\bibitem{OAIgrh}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, manuscript dated 11~December 2026,
+with Lean development \texttt{lean/OAI/NumberTheory/ExtendedRiemannHypothesis} in
+\url{https://github.com/openai/math} (commit \texttt{0a7d702b}); the file \texttt{FormalConjectures.lean}
+states \texttt{riemannHypothesis} and \texttt{generalized\_riemann\_hypothesis}. Unrefereed; not built by us.
+
+\bibitem{Grossman15}
+O.~Grossman, \emph{Finding primitive roots pseudo-deterministically}, ECCC TR15-207 (2015).
+
+\bibitem{Shoup92}
+V.~Shoup, \emph{Searching for primitive roots in finite fields}, Math. Comp. \textbf{58} (1992), 369--380;
+Theorem~1.3.
+
+\bibitem{Shparlinski96}
+I.~E.~Shparlinski, \emph{On finding primitive roots in finite fields}, Theoret. Comput. Sci. \textbf{157}
+(1996), 273--275.\nr
+
+\bibitem{Wang61}
+Y.~Wang, \emph{On the least primitive root of a prime}, Sci. Sinica \textbf{10} (1961), 1--14.\nr
 
 \bibitem{TulCN26}
 V.~Tulsyan, \emph{Class numbers, divisor sums and the least non-residue in time $2^{O(n/\sqrt{\log n})}$},
@@ -466,6 +540,15 @@ T.~Xylouris, \emph{On the least prime in an arithmetic progression and estimates
 %  Novelty: web search "deterministic least prime arithmetic progression subexponential" and Hexagon API
 %    (empty) found no q^{o(1)} algorithm; see research/primes-next/least-prime-ap.md Section 4.
 %  Numerics: research/primes-next/check.py / check.out (reindexing, bisection, primitive-root identities).
+%  13 Dec 2026 revision (Sec. primroot-grh, Cor. cor:primroot): Shoup92 Thm 1.3 and Wang61 bound confirmed
+%    from the indexed full text of Shoup's paper (abstract + Thm 1.3 wording) and from three restatements
+%    (Martin, Acta Arith. 80 (1997); McGown-Trevino-Trudgian 2016; Grossman ECCC TR15-207); Shoup's PDF
+%    itself was not retrievable here (AMS 403), hence no dagger-free re-read of the proof. Shparlinski96
+%    from its abstract (q^{1/4+eps}). OAIgrh: openai/math commit 0a7d702ba (12 Dec 2026), file
+%    lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean read; textual check only
+%    (no sorry/axiom/native_decide in the directory); NOT built. PrimitiveRootTest.lean compiled here
+%    (Mathlib only; output in research/primes-next/PrimitiveRootTest.out). Hexagon search 13 Dec 2026:
+%    "primitive root" 13 hits (none algorithmic), "least primitive root" 0, "Shoup" 0.
 % =====================================================================
 
 \end{document}
