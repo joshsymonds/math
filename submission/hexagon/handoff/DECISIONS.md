@@ -1,6 +1,6 @@
 # Your declarations for the Hexagon deposits
 
-**STATUS: UNCONFIRMED**
+**STATUS: CONFIRMED** (confirmed in writing by the author in the Claude Code session on 14 Dec 2026; the agent edited this line)
 
 Vaibhav: these are attestations made in your name, so the agent doing the uploads will not proceed until you have
 read this file and either changed the line above to `STATUS: CONFIRMED` yourself, or told the agent in writing that
