@@ -572,6 +572,9 @@ the asymptotic statement for D_g is a conjecture, Proposition 7.6 proves it only
   of information no subadditive functional of §8.2–8.3 retains. The weakest statement that would already be new:
   S ≥ N^{8+ε} for some ε > 0 on the 3×3 level, or a decomposition with max cost ≤ (9 − ε)λ.
 
+[Two cuts of the full 3×3 level](engine2-grid33-euclidean.md) proposes an argument for Conjecture 8.1 when
+N ≥ 2²⁹ and gives matching asymptotic bounds for the two-cut relaxation (informal, for review).
+
 ### 8.8 Lean status (this section)
 
 | claim | status |
