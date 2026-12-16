@@ -1,9 +1,10 @@
 # Two cuts of the full 3×3 level
 
-**For review.** The [Lean lower bounds](Grid33TwoCuts.lean) assume the Euclidean price rules below.
+**For review.** The [local proof](Grid33TwoCuts.lean) takes Euclidean prices as a parameter.
+The [full check](#full-check) supplies those prices in Lean from the every-field spectral plane.
 This addresses [Conjecture 8.1](engine2-decorrelated.md#87-where-this-leaves-the-cap-and-the-open-conjecture)
 ([Conjecture 4.15 in the paper](https://hexagonmath.org/pdf/2611.00149v1#page=12)).
-Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. The proposed
+Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. The lower
 bounds hold over every field, with no restriction on the number of summands.
 
 * For the network cost $S=\sum_i 2^{c_i}$, the argument gives
@@ -261,8 +262,10 @@ follows from Theorem 1.1, bound twice every projected range by the sum
 of absolute projections of segments totaling at most $4b$ (the predicate
 `Shadow`). Gaussian averaging yields $W\le2b$. Raise the spectral sum
 inequality to $W/(2b)\le1$ and use subadditivity of that power. At a
-single site the zero and nonzero values are 0 and 1. This derivation of
-the interface from the Euclidean price theorem is on paper.
+single site the zero and nonzero values are 0 and 1. The [adapter](https://github.com/joshsymonds/counting-room/blob/6f5bc82a1391bd442036dba46c2a11454a116e40/research/tulsyan/bridge/Adapter.lean)
+formalizes this derivation. The [grid module](https://github.com/joshsymonds/counting-room/blob/6f5bc82a1391bd442036dba46c2a11454a116e40/research/tulsyan/bridge/Grid.lean)
+instantiates it with `matrix_spectral_plane` from OpenAI's
+[EveryField.lean](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean).
 
 * [Model](../lean/EthFollowup/Barriers/Grid33Prices/Model.lean) expands
   bond assignments, groups products on each side, and freezes the two
@@ -282,6 +285,8 @@ the interface from the Euclidean price theorem is on paper.
 The upper bound and the geometric part of the binary obstruction are
 informal. The scalar part of the obstruction is checked in Plane.
 
+## Lightweight check
+
 From the repository root, with Lean dependencies installed, run
 
 ~~~sh
@@ -290,6 +295,37 @@ lake build EthFollowup.Barriers.DecorrelatedGrid33 EthFollowup.Barriers.Grid33Pr
 lake env lean ../research/Grid33TwoCuts.lean
 ~~~
 
-This note grew out of AI-assisted work on [Counting Room](https://github.com/joshsymonds/counting-room/tree/58850728a76af83130dca7e1ef3ed24cb388ada6/research/tulsyan).
+## Full check
+
+The external build keeps the OpenAI import closure out of this repository's
+Lake dependencies. [RankBounds.lean](https://github.com/joshsymonds/counting-room/blob/6f5bc82a1391bd442036dba46c2a11454a116e40/research/tulsyan/bridge/RankBounds.lean) proves
+`Grid33.TwoCuts.Checked.square`, `linear`, `exponent` and `nine` for this
+repository's `Grid33.G`, `Srow` and `Scol`. None has a price hypothesis.
+The field and alphabet are in `Type`. The checker requires the axiom
+list `[propext, Classical.choice, Quot.sound]` for all four declarations.
+
+From this repository's root, with Python 3 and a recent Git, compare all
+six local proof files after normalizing the import prefix.
+
+~~~sh
+git clone --depth=1 --revision=6f5bc82a1391bd442036dba46c2a11454a116e40 https://github.com/joshsymonds/counting-room.git ../counting-room
+python3 research/check-grid33-sources.py ../counting-room
+~~~
+
+For the full Lean replay, prepare the [pinned references](https://github.com/joshsymonds/counting-room/tree/6f5bc82a1391bd442036dba46c2a11454a116e40#verify-the-full-grid-result)
+in that checkout. Use this repository for the final command, as follows.
+
+~~~sh
+math_lean="$PWD/lean"
+cd ../counting-room
+nix run .#check-bridge -- full "$math_lean"
+~~~
+
+The checker verifies the hashes of the three upstream grid modules,
+compiles them in a separate directory and checks the four rank bounds.
+The first build can take hours. See the [verification record](https://github.com/joshsymonds/counting-room/tree/6f5bc82a1391bd442036dba46c2a11454a116e40/research/tulsyan/bridge)
+for the hypotheses and dependency pins.
+
+This note grew out of AI-assisted work on [Counting Room](https://github.com/joshsymonds/counting-room/tree/6f5bc82a1391bd442036dba46c2a11454a116e40/research/tulsyan).
 The [earlier argument](https://github.com/joshsymonds/counting-room/blob/d32ca13490c60f6b52aad57cde55dd80d04f9b84/research/crossing/Grid.md)
 uses three hubs per orientation and gives the smaller exponent $6\sqrt{2}$.

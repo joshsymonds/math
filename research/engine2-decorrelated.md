@@ -572,9 +572,10 @@ the asymptotic statement for D_g is a conjecture, Proposition 7.6 proves it only
   of information no subadditive functional of §8.2–8.3 retains. The weakest statement that would already be new:
   S ≥ N^{8+ε} for some ε > 0 on the 3×3 level, or a decomposition with max cost ≤ (9 − ε)λ.
 
-[Two cuts of the full 3×3 level](engine2-grid33-euclidean.md) proposes an argument for Conjecture 8.1 when
-N ≥ 485,200,000 and gives matching asymptotic bounds for the two-cut relaxation. The lower bounds have
-Lean proofs conditional on Euclidean prices. The upper bound is on paper.
+[Two cuts of the full 3×3 level](engine2-grid33-euclidean.md) gives a partial result on Conjecture 8.1
+for N ≥ 485,200,000 over every field. The [full Lean check](engine2-grid33-euclidean.md#full-check)
+derives the price rules and verifies the bound on the sum of minimum ranks.
+The matching asymptotic upper bound is a paper argument for the two-cut relaxation.
 
 ### 8.8 Lean status (this section)
 
