@@ -1,10 +1,9 @@
 import EthFollowup.Barriers.DecorrelatedGrid33
-import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+import EthFollowup.Barriers.Grid33Prices.Theorem
 
-/-! Partial checks for engine2-grid33-euclidean.md. The Euclidean price theorem,
-its application to these tensors and the asymptotic upper bound are on paper. -/
+/-! Two-cut bounds in the notation of Grid33.rankSum_ge.
+The lower bounds assume an explicit Euclidean price interface. Its derivation
+from the price theorem and the matching asymptotic upper bound are on paper. -/
 namespace Grid33.TwoCuts
 open Lossy
 
@@ -51,17 +50,6 @@ theorem bundles :
     es.count (2,3) = 4 ∧ es.count (3,3) = 2 := by
   decide +kernel
 
-/-- At the terminals p = 2/W. Charging the two ranks jointly saves one bit
-compared with bounding them separately by their maximum. -/
-theorem selector {p r c : ℝ} (hp : 0 < p) (hp' : p ≤ 1) (hr : 0 ≤ r) (hc : 0 ≤ c) :
-    r ^ p + c ^ p ≤ 2 * ((r+c)/2) ^ p := by
-  have h := (Real.concaveOn_rpow hp.le hp').2 (show r ∈ Set.Ici 0 from hr)
-    (show c ∈ Set.Ici 0 from hc) (show (0:ℝ) ≤ 1/2 by norm_num)
-    (show (0:ℝ) ≤ 1/2 by norm_num) (by norm_num)
-  simp only [smul_eq_mul] at h
-  rw [show (r+c)/2 = 1/2*r + 1/2*c by ring]
-  linarith
-
 -- Coordinates in millionths. Each tick count rounds a length down.
 abbrev Point := ℤ × ℤ
 def ticks (a b : Point) : ℕ :=
@@ -102,15 +90,141 @@ theorem threshold {L s : ℝ} (hL : 28.86 ≤ L)
     (price : 178.486708 * L ≤ 159.834388 * L + 2*s + 41.648178/2 - 2) :
     9 * L < s := by linarith
 
-/-- The last step in the limitation of (1) at N = 2. -/
-theorem binary_gap {a b c : ℝ} (h : a^2 + b^2 = 4) (hc : c = (a^2-b^2)/4) :
-    3 + c + 2*(a+b) < 9 := by
-  nlinarith [sq_nonneg (11*a-20), sq_nonneg (21*b-20)]
+open CountingRoom.Tulsyan
+noncomputable section
 
+/-- Reverse both coordinate orders, so Grid33's singleton 2 becomes 0.
+The order of endpoints is also reversed because edges use increasing rows. -/
+def wire : Fin 18 → Full := ![
+  (none, false), (some (false,false,true), false), (some (false,true,true), false),
+  (some (true,true,true), false), (none, true), (some (false,false,false), false),
+  (some (false,true,true), true), (some (true,true,false), false), (some (false,false,true), true),
+  (some (false,false,false), true), (some (true,true,true), true), (some (true,true,false), true),
+  (some (false,true,false), false), (some (true,false,true), false), (some (false,true,false), true),
+  (some (true,false,false), false), (some (true,false,true), true), (some (true,false,false), true)]
+
+def leg (l : L) : Legs Full := (wire l.1, !l.2)
+def cut (row : Bool) := if row then Srow else Scol
+
+theorem wire_bijective : Function.Bijective wire := by
+  unfold Function.Bijective Function.Injective Function.Surjective
+  decide +kernel
+
+theorem cut_eq : ∀ (row : Bool) (l : L),
+    l ∈ cut row ↔ CountingRoom.Tulsyan.node row (leg l) = 0 := by
+  decide +kernel
+
+variable {A K : Type} [Fintype A] [DecidableEq A] [Field K]
+
+def relabel (T : Tensor K L A) : ArrayT Full A K := fun x => T (x ∘ leg)
+
+omit [Fintype A] in
+theorem relabel_G : relabel (G : Tensor K L A) = matching Full A K := by
+  funext x
+  have he : (∀ l, (x ∘ leg) l = (x ∘ leg) (other l)) ↔
+      ∀ e, x (e,false) = x (e,true) := by
+    constructor
+    · intro h e
+      obtain ⟨i,rfl⟩ := wire_bijective.2 e
+      exact h (i,true)
+    · rintro h ⟨i, b⟩
+      cases b
+      · exact (h (wire i)).symm
+      · exact h (wire i)
+  simp only [relabel, G, graphT, matching, Finset.prod_boole, Finset.mem_univ,
+    forall_const, he]
+
+private theorem factors {m n : Type} [Fintype m] [Fintype n] (M : Matrix m n K) :
+    ∃ (f : Fin M.rank → m → K) (g : Fin M.rank → n → K),
+      ∀ i j, M i j = ∑ k, f k i * g k j := by
+  classical
+  rw [Matrix.rank_eq_finrank_span_cols]
+  let V := Submodule.span K (Set.range M.col)
+  let B := Module.finBasis K V
+  let col (j : n) : V := ⟨M.col j, Submodule.subset_span ⟨j, rfl⟩⟩
+  refine ⟨fun k => (B k).val, fun k j => B.repr (col j) k, ?_⟩
+  intro i j
+  have h := congrArg (fun v : V => v.val i) (B.sum_repr (col j))
+  change (col j).val i = _
+  simpa only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply,
+    smul_eq_mul, mul_comm] using h.symm
+
+/-- One network with trivial bonds for each product in a rank factorization. -/
+private def term (row : Bool) (f : ({l // l ∈ cut row} → A) → K)
+    (g : ({l // l ∉ cut row} → A) → K) : Net row A K where
+  dim _ := 1
+  table _ i x := if i = 0 then f (fun l => x (leg l.val))
+    else if i = 1 then g (fun l => x (leg l.val)) else 1
+  locality := by
+    intro _ i x y h
+    split
+    · rename_i hi
+      apply congrArg f
+      funext l
+      exact h _ (iff_of_true ((cut_eq row l.val).mp l.property) hi)
+    · rename_i hi
+      split
+      · apply congrArg g
+        funext l
+        exact h _ (iff_of_false (mt (cut_eq row l.val).mpr l.property) hi)
+      · rfl
+
+omit [DecidableEq A] in
+theorem realize (row : Bool) (T : Tensor K L A) :
+    ∃ R : Fin (flat (cut row) T).rank → Net row A K,
+      groupT R = relabel T ∧ total R = (flat (cut row) T).rank := by
+  obtain ⟨f,g,h⟩ := factors (flat (cut row) T)
+  refine ⟨fun k => term row (f k) (g k), ?_, ?_⟩
+  · funext x
+    have he := h (fun l => x (leg l.val)) (fun l => x (leg l.val))
+    simp only [flat, dite_eq_ite, ite_self] at he
+    rw [groupT, Finset.sum_apply]
+    refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) he.symm
+    unfold Net.eval
+    let _ : Unique (State (term row (f k) (g k))) := inferInstanceAs (Unique (Fin 3 → Fin 1))
+    rw [Fintype.sum_unique]
+    simp [term]
+  · simp [total, mass, term]
+
+theorem toNetworks {ι : Type*} (s : Finset ι) (T : ι → Tensor K L A)
+    (hs : ∑ i ∈ s, T i = G) :
+    ∃ (m n : ℕ) (U : Fin m → Net true A K) (V : Fin n → Net false A K),
+      groupT U + groupT V = matching Full A K ∧
+      total U + total V ≤ ∑ i ∈ s, min (flat Srow (T i)).rank (flat Scol (T i)).rank := by
+  obtain ⟨R,C,hG,hcost⟩ := group s T hs
+  obtain ⟨U,hu,ru⟩ := realize true R
+  obtain ⟨V,hv,rv⟩ := realize false C
+  have he : groupT U + groupT V = matching Full A K := by
+    rw [hu,hv,← relabel_G,← hG]
+    rfl
+  exact ⟨_, _, U, V, he, by rw [ru,rv]; exact hcost⟩
+
+/-- Explicit two-cut lower bound at every alphabet size, assuming EP. -/
+theorem rankSum_grid [Nonempty A] (P : EP Wire A K)
+    {ι : Type*} (s : Finset ι) (T : ι → Tensor K L A) (hs : ∑ i ∈ s, T i = G) :
+    coeff * bits A - Real.sqrt (2 * (coeff * bits A) - 1) ≤
+      Real.logb 2 (↑(∑ i ∈ s, min (flat Srow (T i)).rank (flat Scol (T i)).rank) : ℝ) := by
+  obtain ⟨m,n,U,V,he,hcost⟩ := toNetworks s T hs
+  refine (grid P U V he).trans ?_
+  rcases Nat.eq_zero_or_pos (total U + total V) with hz | hp
+  · rw [hz, Nat.cast_zero, Real.logb_zero]
+    have h := (Nat.one_le_pow 8 _ (Fintype.card_pos (α := A))).trans (Grid33.rankSum_ge s T hs)
+    exact Real.logb_nonneg (by norm_num) (by exact_mod_cast h)
+  exact Real.logb_le_logb_of_le (by norm_num) (by exact_mod_cast hp) (by exact_mod_cast hcost)
+
+/-- The rank-sum statement of Grid33.rankSum_ge with exponent nine,
+conditional on the Euclidean price interface and an explicit size threshold. -/
+theorem rankSum_nine [Nonempty A] (P : EP Wire A K) (large : 485200000 ≤ Fintype.card A)
+    {ι : Type*} (s : Finset ι) (T : ι → Tensor K L A) (hs : ∑ i ∈ s, T i = G) :
+    Fintype.card A ^ 9 ≤ ∑ i ∈ s, min (flat Srow (T i)).rank (flat Scol (T i)).rank := by
+  obtain ⟨m,n,U,V,he,hcost⟩ := toNetworks s T hs
+  exact (nine P U V he large).trans hcost
+
+end
 #print axioms group
 #print axioms bundles
-#print axioms selector
 #print axioms certificate
 #print axioms threshold
-#print axioms binary_gap
+#print axioms rankSum_grid
+#print axioms rankSum_nine
 end Grid33.TwoCuts

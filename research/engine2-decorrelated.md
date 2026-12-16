@@ -573,7 +573,8 @@ the asymptotic statement for D_g is a conjecture, Proposition 7.6 proves it only
   S ≥ N^{8+ε} for some ε > 0 on the 3×3 level, or a decomposition with max cost ≤ (9 − ε)λ.
 
 [Two cuts of the full 3×3 level](engine2-grid33-euclidean.md) proposes an argument for Conjecture 8.1 when
-N ≥ 2²⁹ and gives matching asymptotic bounds for the two-cut relaxation (informal, for review).
+N ≥ 485,200,000 and gives matching asymptotic bounds for the two-cut relaxation. The lower bounds have
+Lean proofs conditional on Euclidean prices. The upper bound is on paper.
 
 ### 8.8 Lean status (this section)
 

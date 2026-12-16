@@ -1,15 +1,16 @@
 # Two cuts of the full 3×3 level
 
-**Informal argument for review, with [partial Lean checks](Grid33TwoCuts.lean).**
+**For review.** The [Lean lower bounds](Grid33TwoCuts.lean) assume the Euclidean price rules below.
 This addresses [Conjecture 8.1](engine2-decorrelated.md#87-where-this-leaves-the-cap-and-the-open-conjecture)
 ([Conjecture 4.15 in the paper](https://hexagonmath.org/pdf/2611.00149v1#page=12)).
 Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. The proposed
 bounds hold over every field, with no restriction on the number of summands.
 
 * For the network cost $S=\sum_i 2^{c_i}$, the argument gives
-  $\log_2 S\ge 9.32616 \lambda-9.4120445$. In particular $S>N^9$ for
-  $\lambda\ge 28.86$, which includes $N\ge 2^{29}$. This leaves
-  the range $2\le N<2^{28.86}$ unresolved here. The case $N=1$ is immediate.
+  $\log_2 S\ge 9.32552\lambda-9.39226$. This exceeds $9\lambda$ for
+  $N\ge485{,}200{,}000$, including every binary block length of at least
+  29 bits. The case $N=1$ is immediate. The range
+  $2\le N<485{,}200{,}000$ remains open here.
 * For the two cuts in §8.4, the minimum sum of cheaper ranks is
   $N^{4+4\sqrt{2}+o(1)}$. The lower bound transfers to $S$. The matching
   upper bound applies only to the two-cut relaxation.
@@ -96,64 +97,82 @@ This goes beyond the certificates in §8.2. Each rank supplies a different
 factorization of its own group, and a common Euclidean price compares
 their sum with the target.
 
-## A finite placement
+## Finite placements
 
-Use row hubs $(\pm1,0.875)$ and column hubs $(0.875,\pm1)$, matching
-the signs above. The eight terminal sites in cyclic order are
-
-| Site | Coordinates | Site | Coordinates |
-|---|---|---|---|
-| 0 | $(-7.75,-7.75)$ | 4 | $(2,2)$ |
-| 1 | $(0.875,-5.68)$ | 5 | $(0.95,2.75)$ |
-| 2 | $(5.32,-4.56)$ | 6 | $(-4.56,5.32)$ |
-| 3 | $(2.75,0.95)$ | 7 | $(-5.68,0.875)$ |
-
-In the order of the first four rows of the edge table, use terminal pairs
-$(0,4),(6,2),(7,3),(1,5)$, respectively. The same $++$ block thus sends
-indices to three different sites.
-
-The following calculation only needs integer square roots. Multiply all
-coordinates by a million. For a displacement $(x,y)$ use
-$\lfloor\sqrt{x^2+y^2}\rfloor$ for a lower bound and add one for an
-upper bound. In the original units this gives
-
-| Quantity | Bound |
-|---|---:|
-| 16 wire lengths, rounded down | at least 178.486708 |
-| 32 moves from either set of hubs, rounded up | at most 159.834388 |
-| Closed tour 0 through 7 and back to 0, rounded up | at most 41.648178 |
-
-The tour bounds the hull perimeter from above. Thus $W\le 41.648178/2$.
-Substitution in (1) gives
+Use row hubs $(\pm1,z)$ and column hubs $(z,\pm1)$, matching the signs
+above. For the first four rows of the edge table, place the endpoints at
+the following pairs of sites in order.
 
 $$
-\log_2 P_2(N)\ge 9.32616 \lambda-9.4120445.
+(0,4),\quad (6,2),\quad (7,3),\quad (1,5).
 $$
 
-Since $0.32616\cdot 28.86>9.4120445$, this exceeds $9\lambda$ for
-$\lambda\ge 28.86$. For small $N$ one can also keep the
-$N^8$ bound from §8.4.
+The same $++$ block thus sends indices to three different sites.
+The two columns below give alternative placements. All coordinates are
+exact decimals.
+
+| Site | Lower threshold, $z=0.876$ | Steeper slope, $z=0.875$ |
+|---|---|---|
+| 0 | $(-7.734,-7.734)$ | $(-7.75,-7.75)$ |
+| 1 | $(0.891,-5.665)$ | $(0.875,-5.68)$ |
+| 2 | $(5.307,-4.550)$ | $(5.32,-4.56)$ |
+| 3 | $(2.747,0.947)$ | $(2.75,0.95)$ |
+| 4 | $(2.021,2.021)$ | $(2,2)$ |
+| 5 | $(0.947,2.747)$ | $(0.95,2.75)$ |
+| 6 | $(-4.550,5.307)$ | $(-4.56,5.32)$ |
+| 7 | $(-5.665,0.891)$ | $(-5.68,0.875)$ |
+
+Join the sites in order and return to 0. If the tour has length $P$, then
+$W\le P/2$ since the total variation of each projection covers its range
+twice. We can therefore use $P/4$ in place of $W/2$ in (1).
+
+| Bound | Lower threshold | Steeper slope |
+|---|---:|---:|
+| Lower bound on $T$ | 178.2397167272 | 178.486708 |
+| Upper bound on $M$ | 159.588675798 | 159.834388 |
+| Upper bound on $P/4$ | 10.39226 | 10.4120445 |
+
+These checks only require squaring rational numbers. For example, the
+first column has four wires of length $\sqrt{190.32005}$, four of length
+$\sqrt{194.320898}$ and eight of length $\sqrt{70.76488}$. The second
+column uses integer square roots after scaling coordinates by a million,
+adding one unit for each upper estimate. The resulting bounds are
+
+$$
+\log_2 P_2(N)\ge
+\max\lbrace 9.32552\lambda-9.39226,\ 9.32616\lambda-9.4120445\rbrace.
+$$
+
+The first exceeds $9\lambda$ at $\lambda\ge28.854$ since
+$0.32552\cdot28.854>9.39226$. In integers,
+$485200000^{500}\ge 2^{14427}$ gives the advertised threshold.
+For small $N$ the $N^8$ result of §8.4 still applies.
 
 ## Sharp asymptotic exponent for the two cuts
 
 **Lower bound.** Use row hubs $(\pm1,0)$ and column hubs $(0,\pm1)$.
-For $t\ge 1$ use the signs of each endpoint to give it coordinates
-$(\pm t,\pm t)$, setting a coordinate to zero if its wire does not cross
-that cut. The hull is a square, so $W=4t$. Summing over the four bundles,
+For $t\ge1$ put $a=(t+1)/2$ and $c=(a-1)/t$. At an endpoint with signs
+$i,j$ use $(ia,ja)$ for a doubly crossing wire, $(ia,c)$ for a row-only
+wire, and $(c,ja)$ for a column-only wire. The hull is a square of width
+$W=4a$. Write $A=4+4\sqrt{2}$. Summing over the four bundles gives
 
 $$
-T = 16\sqrt{2} t+16t,
+T=4Aa,\qquad M=16\sqrt{(a-1)^2+a^2}+8\sqrt{(a-1)^2+c^2}+8\sqrt{a^2+(1-c)^2}.
 $$
 
+The last two radicals equal $c\sqrt{t^2+1}$ and $(a/t)\sqrt{t^2+1}$.
+Consequently $M=2A\sqrt{t^2+1}$. With $X=A\lambda$, (1) becomes
+
 $$
-M = 16\sqrt{(t-1)^2+t^2}+8(t-1)+8\sqrt{t^2+1}.
+\log_2 P_2(N)\ge X(t+1-\sqrt{t^2+1})-t.
 $$
 
-In the row placement the 16 doubly crossing ends give the
-first term of $M$, the eight row-only ends give the second, and the eight
-column-only ends give the third. By rationalizing the differences,
-$(T-M)/2$ tends to $4\sqrt{2}+4$. Take $t=\sqrt{\lambda}$ in (1) so
-the width penalty is $o(\lambda)$.
+For $N\ge2$ take $t=(X-1)/\sqrt{2X-1}\ge1$. Then
+$\sqrt{t^2+1}=X/\sqrt{2X-1}$, giving
+
+$$
+\log_2 P_2(N)\ge X-\sqrt{2X-1}.
+$$
 
 **Upper bound.** Bundle the four identities of the first type into a single
 wire of dimension $N^4$ from $--$ to $++$, and the next four into another
@@ -231,25 +250,46 @@ This leaves open other estimates, including ones using all three bonds.
 Tensor powering a small decomposition also needs care. A row term tensored
 with a column term need not retain either cheap cut.
 
-## Checks and provenance
+## Verification scope
 
-[Grid33TwoCuts.lean](Grid33TwoCuts.lean) imports the existing grid model.
-It checks the grouping lemma, the four bundle counts and two discarded
-edges, the concavity step, the integer distance sums, the threshold
-given the price inequality, and the final scalar inequality at $N=2$.
-The geometric argument, the use of Euclidean prices, the asymptotics and
-the limitation as a whole are informal.
+[Prices.lean](../lean/EthFollowup/Barriers/Grid33Prices/Prices.lean) states
+the hypothesis on finite arrays in the plane. Its function $F=2^{H/2}$
+is nonnegative, vanishes at zero, prices the matching wires, bounds
+transport and gives product vectors at two hubs value at most one.
+The addition rule uses an upper bound $2b$ on the width. To see why it
+follows from Theorem 1.1, bound twice every projected range by the sum
+of absolute projections of segments totaling at most $4b$ (the predicate
+`Shadow`). Gaussian averaging yields $W\le2b$. Raise the spectral sum
+inequality to $W/(2b)\le1$ and use subadditivity of that power. At a
+single site the zero and nonzero values are 0 and 1. This derivation of
+the interface from the Euclidean price theorem is on paper.
 
-From the repository root, with the Lean dependencies installed, run
+* [Model](../lean/EthFollowup/Barriers/Grid33Prices/Model.lean) expands
+  bond assignments, groups products on each side, and freezes the two
+  unused wires. The model permits joint access within each side of a cut.
+* [Plane](../lean/EthFollowup/Barriers/Grid33Prices/Plane.lean),
+  [Polygon](../lean/EthFollowup/Barriers/Grid33Prices/Polygon.lean) and
+  [Theorem](../lean/EthFollowup/Barriers/Grid33Prices/Theorem.lean) prove the
+  square bound, the first polygon estimate and the integer threshold.
+* [Grid33TwoCuts.lean](Grid33TwoCuts.lean) uses the original tensor and
+  cuts. Reversing both coordinate orders takes singleton 2 to singleton 0
+  in the new model. Lean checks this relabeling and expresses each grouped
+  flattening as a sum of products using a basis of its column space.
+  The results `Grid33.TwoCuts.rankSum_grid` and `Grid33.TwoCuts.rankSum_nine`
+  take the price interface as an explicit argument. This file also
+  checks the integer arithmetic for the second placement.
+
+The upper bound and the geometric part of the binary obstruction are
+informal. The scalar part of the obstruction is checked in Plane.
+
+From the repository root, with Lean dependencies installed, run
 
 ~~~sh
 cd lean
-lake build EthFollowup.Barriers.DecorrelatedGrid33
+lake build EthFollowup.Barriers.DecorrelatedGrid33 EthFollowup.Barriers.Grid33Prices.Theorem
 lake env lean ../research/Grid33TwoCuts.lean
 ~~~
 
-This note grew out of AI-assisted work on [Counting Room](https://github.com/joshsymonds/counting-room).
+This note grew out of AI-assisted work on [Counting Room](https://github.com/joshsymonds/counting-room/tree/58850728a76af83130dca7e1ef3ed24cb388ada6/research/tulsyan).
 The [earlier argument](https://github.com/joshsymonds/counting-room/blob/d32ca13490c60f6b52aad57cde55dd80d04f9b84/research/crossing/Grid.md)
 uses three hubs per orientation and gives the smaller exponent $6\sqrt{2}$.
-The two-cut argument above is self-contained given the cited price and
-crossing results.
