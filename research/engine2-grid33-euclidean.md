@@ -7,8 +7,8 @@ Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. The proposed
 bounds hold over every field, with no restriction on the number of summands.
 
 * For the network cost $S=\sum_i 2^{c_i}$, the argument gives
-  $\log_2 S\ge 9.32616\,\lambda-9.4120445$. In particular **$S>N^9$ for
-  $\lambda\ge 28.86$**, which includes $N\ge 2^{29}$. This leaves
+  $\log_2 S\ge 9.32616 \lambda-9.4120445$. In particular $S>N^9$ for
+  $\lambda\ge 28.86$, which includes $N\ge 2^{29}$. This leaves
   the range $2\le N<2^{28.86}$ unresolved here. The case $N=1$ is immediate.
 * For the two cuts in §8.4, the minimum sum of cheaper ranks is
   $N^{4+4\sqrt{2}+o(1)}$. The lower bound transfers to $S$. The matching
@@ -23,7 +23,7 @@ For the full level tensor $G$, put
 
 $$
 P_2(N)=\min_{G=R+C}\bigl(r(R)+s(C)\bigr)
-=\min_{G=\sum_i T_i}\sum_i \min\{r(T_i),s(T_i)\}.
+=\min_{G=\sum_i T_i}\sum_i \min\lbrace r(T_i),s(T_i)\rbrace.
 $$
 
 Group each term by its cheaper cut and use rank subadditivity. Conversely,
@@ -35,7 +35,7 @@ for a column network and $s$. Thus $P_2(N)\le S$.
 Mark a cell by two signs. The first is $-$ in row c and $+$ elsewhere.
 The second is $-$ in column 3 and $+$ elsewhere. The 18 edges of $G$
 join cells in different rows and different columns. Each carries a separate
-dimension-$N$ identity. Grouping by the signs at its two ends gives
+identity of dimension $N$. Grouping by the signs at its two ends gives
 
 | Ends | Edges | Cuts crossed |
 |---|---:|---|
@@ -61,7 +61,7 @@ wire lengths. Their product has price $T\lambda$.
 Take a minimizing $G=R+C$ and write $r=r(R)$, $s=s(C)$. Place the two sides of the
 row cut at two row hubs distance 2 apart. A rank factorization of $R$
 uses a single wire of dimension $r$ between them. Omit zero groups. Move each index to
-its designated terminal by attaching a dimension-$N$ identity and
+its designated terminal by attaching an identity of dimension $N$ and
 contracting at its hub. The terminal tensor still has the entries of
 $R$. Do the same for $C$ with two column hubs distance 2 apart. If the
 sum of the 32 travel distances is at most $M$ for each orientation, then
@@ -127,7 +127,7 @@ The tour bounds the hull perimeter from above. Thus $W\le 41.648178/2$.
 Substitution in (1) gives
 
 $$
-\log_2 P_2(N)\ge 9.32616\,\lambda-9.4120445.
+\log_2 P_2(N)\ge 9.32616 \lambda-9.4120445.
 $$
 
 Since $0.32616\cdot 28.86>9.4120445$, this exceeds $9\lambda$ for
@@ -142,13 +142,14 @@ $(\pm t,\pm t)$, setting a coordinate to zero if its wire does not cross
 that cut. The hull is a square, so $W=4t$. Summing over the four bundles,
 
 $$
-\begin{aligned}
-T &= 16\sqrt{2}\,t+16t,\\
-M &= 16\sqrt{(t-1)^2+t^2}+8(t-1)+8\sqrt{t^2+1}.
-\end{aligned}
+T = 16\sqrt{2} t+16t,
 $$
 
-For example, in the row placement the 16 doubly crossing ends give the
+$$
+M = 16\sqrt{(t-1)^2+t^2}+8(t-1)+8\sqrt{t^2+1}.
+$$
+
+In the row placement the 16 doubly crossing ends give the
 first term of $M$, the eight row-only ends give the second, and the eight
 column-only ends give the third. By rationalizing the differences,
 $(T-M)/2$ tends to $4\sqrt{2}+4$. Take $t=\sqrt{\lambda}$ in (1) so
