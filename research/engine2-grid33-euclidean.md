@@ -1,11 +1,14 @@
 # Two cuts of the full 3×3 level
 
-**For review.** The [local proof](Grid33TwoCuts.lean) takes Euclidean prices as a parameter.
-The [full check](#full-check) supplies those prices in Lean from the every-field spectral plane.
+**Conditional on [OpenAI, Theorem 1.1](https://raw.githubusercontent.com/mathcommunity/oai-math-revised/7711c1056b3f1aa05e00e7ed2db2d25c0c98cf41/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2).**
+The [local proof](Grid33TwoCuts.lean) assumes Euclidean prices (`EP`).
+The [external Lean replay](#full-check) constructs them from the every-field
+spectral plane in Counting Room. The PR review covered the local proof only.
+
 This addresses [Conjecture 8.1](engine2-decorrelated.md#87-where-this-leaves-the-cap-and-the-open-conjecture)
 ([Conjecture 4.15 in the paper](https://hexagonmath.org/pdf/2611.00149v1#page=12)).
-Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. The lower
-bounds hold over every field, with no restriction on the number of summands.
+Write $\lambda=\log_2 N$ for an alphabet of size $N\ge 2$. Assuming Theorem 1.1,
+the lower bounds hold over every field, with no restriction on the number of summands.
 
 * For the network cost $S=\sum_i 2^{c_i}$, the argument gives
   $\log_2 S\ge 9.32552\lambda-9.39226$. This exceeds $9\lambda$ for
@@ -54,8 +57,12 @@ Hence $P_2(N)$ is unchanged. We use $G$ for the reduced tensor below.
 
 ## Price of adding the two groups
 
-Use [Euclidean geometry in the asymptotic spectrum of tensors, Theorem 1.1](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2),
-following the moving centers in [Corollary 6.2](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=30).
+All references below use the unrefereed 10 December 2026 community revision
+of the OpenAI manuscript (PDF SHA-256
+`c47ed2b56e4605fb957562dcfc4c1b89aa675f66085d877992b838f65abce239`).
+
+Use [Euclidean geometry in the asymptotic spectrum of tensors, Theorem 1.1](https://raw.githubusercontent.com/mathcommunity/oai-math-revised/7711c1056b3f1aa05e00e7ed2db2d25c0c98cf41/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2),
+following the moving centers in [Corollary 6.2](https://raw.githubusercontent.com/mathcommunity/oai-math-revised/7711c1056b3f1aa05e00e7ed2db2d25c0c98cf41/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=30).
 Give each of the 32 wire ends its own position, even if two ends belong
 to the same cell. Positions can coincide. Let $T$ be the sum of the 16
 wire lengths. Their product has price $T\lambda$.
@@ -181,7 +188,7 @@ from $-+$ to $+-$. Label these pairs $(X_+,X_-)$ and $(Y_+,Y_-)$ in
 the indicated order. The row cut groups $X_+,Y_+$ together, while the
 column cut groups $X_+,Y_-$ together.
 
-Apply [Theorem 4.1 of the same paper](https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=17)
+Apply [Theorem 4.1 of the same paper](https://raw.githubusercontent.com/mathcommunity/oai-math-revised/7711c1056b3f1aa05e00e7ed2db2d25c0c98cf41/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=17)
 with both rates 1 and shift zero. It gives an ordinary sum of two tensors
 with integral factorizations, valid over every field. Both wire dimensions
 are $2^{n+o(n)}$ and each designated rank is at most $2^{\sqrt{2}n+o(n)}$.
@@ -280,12 +287,18 @@ instantiates it with `matrix_spectral_plane` from OpenAI's
   flattening as a sum of products using a basis of its column space.
   The results `Grid33.TwoCuts.rankSum_grid` and `Grid33.TwoCuts.rankSum_nine`
   take the price interface as an explicit argument. This file also
-  checks the integer arithmetic for the second placement.
+  checks the integer arithmetic for the second placement in `certificate`.
+  The accompanying `threshold` lemma assumes a price inequality that this
+  file does not prove. Neither lemma enters the main bounds. The first
+  placement alone gives the stated alphabet threshold.
 
 The upper bound and the geometric part of the binary obstruction are
 informal. The scalar part of the obstruction is checked in Plane.
 
 ## Lightweight check
+
+The default `lake build` skips the new modules. Build the dependencies
+explicitly and check `research/Grid33TwoCuts.lean` by hand.
 
 From the repository root, with Lean dependencies installed, run
 
@@ -305,7 +318,8 @@ The field and alphabet are in `Type`. The checker requires the axiom
 list `[propext, Classical.choice, Quot.sound]` for all four declarations.
 
 From this repository's root, with Python 3 and a recent Git, compare all
-six local proof files after normalizing the import prefix.
+six local proof files. The comparison accounts for the import prefix
+and two exact comment edits in `Prices.lean` and `Theorem.lean`.
 
 ~~~sh
 git clone --depth=1 --revision=6f5bc82a1391bd442036dba46c2a11454a116e40 https://github.com/joshsymonds/counting-room.git ../counting-room
@@ -313,10 +327,14 @@ python3 research/check-grid33-sources.py ../counting-room
 ~~~
 
 For the full Lean replay, prepare the [pinned references](https://github.com/joshsymonds/counting-room/tree/6f5bc82a1391bd442036dba46c2a11454a116e40#verify-the-full-grid-result)
-in that checkout. Use this repository for the final command, as follows.
+in that checkout. Use the original base commit for the three grid sources.
+The checker pins their hashes, and later Mathlib compatibility edits on
+`main` change one of them. From the PR checkout, run
 
 ~~~sh
-math_lean="$PWD/lean"
+git clone --depth=1 --filter=blob:none --sparse --revision=2eaec2cca5ba6b9456c8713db59f165b78cc72cc https://github.com/xennygrimmato/math.git ../grid33-base
+git -C ../grid33-base sparse-checkout set lean/EthFollowup/Barriers
+math_lean="$(cd ../grid33-base/lean && pwd)"
 cd ../counting-room
 nix run .#check-bridge -- full "$math_lean"
 ~~~

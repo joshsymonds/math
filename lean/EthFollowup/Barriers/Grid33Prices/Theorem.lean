@@ -75,7 +75,7 @@ theorem exponent (P : EP Wire A K) (R : I → Net true A K) (C : J → Net false
     nlinarith [mul_le_mul_of_nonneg_right hε (show 0 ≤ bits A by linarith)]
   linarith
 
-/-- Conjecture 4.15 for alphabets with at least 28.854 bits. -/
+/-- Assuming Euclidean prices (`EP`), the ninth-power bound holds for alphabets with at least 28.854 bits. -/
 theorem nineBits (P : EP Wire A K) (R : I → Net true A K) (C : J → Net false A K)
     (h : groupT R + groupT C = matching Full A K) (hb : 28.854 ≤ bits A) :
     Fintype.card A ^ 9 ≤ total R + total C := by

@@ -6,7 +6,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! An interface to Euclidean prices, §1–2 of the November 24 preprint.
+/-! Euclidean prices from §§1–2 of the 10 December 2026 revision cited in the grid note.
 We use F = 2^(H/2), including F(0)=0. No grid or network inequality
 is part of the interface. Coordinates use the Euclidean metric, not the
 default product metric on ℝ × ℝ. -/
